@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contractor & Warehouse System</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --info: #0369a1;
+      --info-bg: #e0f2fe;
+      --purple: #6d28d9;
+      --purple-bg: #ede9fe;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.45; }
+
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 410px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .login-title { margin: 0 0 6px; font-size: 1.3rem; font-weight: 800; }
+    .login-sub { margin: 0 0 18px; font-size: 0.86rem; color: var(--muted); }
+
+    .topbar {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      padding: 16px 20px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-title { font-size: 1.18rem; font-weight: 800; margin: 0; }
+    .brand-sub { font-size: 0.82rem; color: #cbd5e1; margin-top: 2px; }
+
+    .top-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .lang-group { display: flex; gap: 4px; background: rgba(255,255,255,0.12); padding: 3px; border-radius: 10px; }
+    .lang-btn {
+      background: transparent;
+      color: #fff;
+      border: none;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: #fff; color: #0f172a; }
+
+    .logout-btn {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fecaca;
+      border: 1px solid rgba(254, 202, 202, 0.35);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 20px;
+    }
+    .nav-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid transparent;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .container { max-width: 1220px; margin: 18px auto; padding: 0 16px 36px; }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 1.28rem; font-weight: 800; margin-top: 4px; }
+    .kpi-val.green { color: var(--success); }
+    .kpi-val.purple { color: var(--purple); }
+    .kpi-val.red { color: var(--danger); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 880px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card h2 { font-size: 1.03rem; margin: 0; font-weight: 800; }
+
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .field { flex: 1; min-width: 145px; }
+    label { display: block; font-size: 0.79rem; font-weight: 700; color: #334155; margin-bottom: 4px; }
+
+    input, select, button.action-btn {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    button.action-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.action-btn:hover { background: var(--primary-dark); }
+    button.btn-sell { background: var(--success); }
+    button.btn-project { background: var(--purple); }
+    button.btn-buy { background: var(--warn); }
+    button.btn-transfer { background: var(--info); }
+    button.mini-btn {
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .msg { font-size: 0.84rem; font-weight: 700; margin-top: 7px; min-height: 18px; }
+    .ok { color: var(--success); }
+    .err { color: var(--danger); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 9px 11px; text-align: start; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; font-weight: 800; color: #334155; white-space: nowrap; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-sell { background: var(--success-bg); color: var(--success); }
+    .b-project { background: var(--purple-bg); color: var(--purple); }
+    .b-buy { background: var(--warn-bg); color: var(--warn); }
+    .b-transfer { background: var(--info-bg); color: var(--info); }
+    .b-low { background: var(--danger-bg); color: var(--danger); }
+
+    .wh-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .wh-chip {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 0.77rem;
+    }
+
+    .hidden { display: none !important; }
+    .hint { font-size: 0.78rem; color: var(--muted); margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <!-- شاشة تسجيل الدخول -->
+  <div id="loginScreen" class="login-wrap">
+    <div class="login-card">
+      <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
+        <div class="lang-group">
+          <button class="lang-btn active" onclick="setLang('ar')">عربي</button>
+          <button class="lang-btn" onclick="setLang('tr')">TR</button>
+          <button class="lang-btn" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+      <h1 class="login-title" id="t_loginTitle">تسجيل الدخول للنظام</h1>
+      <p class="login-sub" id="t_loginSub">الدخول متاح فقط للحسابات المصرح لها من الإدارة</p>
+
+      <form id="loginForm">
+        <div style="margin-bottom:10px;">
+          <label id="t_userLbl">اسم المستخدم</label>
+          <input type="text" id="loginUser" required />
+        </div>
+        <div style="margin-bottom:14px;">
+          <label id="t_passLbl">كلمة المرور</label>
+          <input type="password" id="loginPass" required />
+        </div>
+        <button type="submit" class="action-btn" id="t_loginBtn">دخول</button>
+        <div class="msg" id="loginMsg"></div>
+      </form>
+      <div class="hint" id="t_demoHint">تجربة سريعة: مدير (admin / 1234) • محاسب (acc / 1234) • عامل (worker / 1234)</div>
+    </div>
+  </div>
+
+  <!-- التطبيق الرئيسي -->
+  <div id="appScreen" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div>
+          <div class="brand-title" id="t_appTitle">نظام إدارة مواد التعهدات والمستودعات</div>
+          <div class="brand-sub" id="userBadge"></div>
+        </div>
+        <div class="top-controls">
+          <div class="lang-group">
+            <button class="lang-btn active" data-lang="ar" onclick="setLang('ar')">عربي</button>
+            <button class="lang-btn" data-lang="tr" onclick="setLang('tr')">TR</button>
+            <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          </div>
+          <button class="logout-btn" onclick="logout()" id="t_logoutBtn">خروج</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav-bar">
+      <div class="nav-inner">
+        <button class="tab-btn active" data-tab="ops" onclick="switchTab('ops', this)" id="t_tabOps">العمليات والمخزون</button>
+        <button class="tab-btn role-mg-acc" data-tab="materials" onclick="switchTab('materials', this)" id="t_tabMat">إضافة مادة</button>
+        <button class="tab-btn" data-tab="logs" onclick="switchTab('logs', this)" id="t_tabLogs">سجل الحركات</button>
+        <button class="tab-btn role-mg-only" data-tab="manager" onclick="switchTab('manager', this)" id="t_tabMgr">خيارات المدير (الآليات والمستودعات والكاتب)</button>
+      </div>
+    </nav>
+
+    <main class="container">
+      <!-- KPIs -->
+      <section class="kpis">
+        <div class="kpi role-mg-acc">
+          <div class="kpi-label" id="t_kpiStock">قيمة المخزون</div>
+          <div class="kpi-val" id="kpiStockVal">0</div>
+        </div>
+        <div class="kpi role-mg-acc">
+          <div class="kpi-label" id="t_kpiSales">مبيعات اليوم</div>
+          <div class="kpi-val" id="kpiSales">0</div>
+        </div>
+        <div class="kpi role-mg-acc">
+          <div class="kpi-label" id="t_kpiProfit">أرباح اليوم</div>
+          <div class="kpi-val green" id="kpiProfit">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" id="t_kpiProj">صرف مشاريع اليوم</div>
+          <div class="kpi-val purple" id="kpiProj">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" id="t_kpiWh">المستودعات</div>
+          <div class="kpi-val" id="kpiWhCount">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" id="t_kpiEq">الآليات</div>
+          <div class="kpi-val" id="kpiEqCount">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" id="t_kpiLow">نقص المخزون</div>
+          <div class="kpi-val red" id="kpiLow">0</div>
+        </div>
+      </section>
+
+      <!-- تبويب العمليات والمخزون -->
+      <section id="tab-ops">
+        <div class="card">
+          <div class="card-header">
+            <h2 id="t_moveCardTitle">تسجيل حركة مادة (بيع / صرف لمشروع / شراء / نقل)</h2>
+          </div>
+          <form id="moveForm">
+            <div class="row">
+              <div class="field">
+                <label id="t_moveTypeLbl">نوع الحركة</label>
+                <select id="moveType" onchange="updateMoveFields()">
+                  <option value="sell" id="opt_sell">بيع (مباع)</option>
+                  <option value="project_use" id="opt_proj">صرف لمشروع (انشغل بمشروع)</option>
+                  <option value="buy" id="opt_buy">شراء وتوريد لمستودع</option>
+                  <option value="transfer" id="opt_trans">نقل بين مستودعين</option>
+                </select>
+              </div>
+              <div class="field" style="flex:1.5;">
+                <label id="t_matLbl">المادة والقياس والوحدة</label>
+                <select id="moveMat" onchange="updateMoveFields()" required></select>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field" id="fromWhBox">
+                <label id="fromWhLabel">من مستودع</label>
+                <select id="fromWh"></select>
+              </div>
+              <div class="field" id="toWhBox">
+                <label id="toWhLabel">إلى مستودع</label>
+                <select id="toWh"></select>
+              </div>
+              <div class="field hidden" id="projectBox">
+                <label id="t_projNameLbl">اسم المشروع / التعهد</label>
+                <input type="text" id="moveProject" placeholder="مثال: مشروع البناء الشمالي" />
+              </div>
+              <div class="field">
+                <label id="qtyLabel">الكمية</label>
+                <input type="number" id="moveQty" step="0.01" min="0.01" value="1" required />
+              </div>
+              <div class="field role-mg-acc" id="priceBox">
+                <label id="t_priceLbl">سعر الوحدة</label>
+                <input type="number" id="movePrice" step="0.01" min="0" />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field" style="flex:2;">
+                <label id="t_noteLbl">ملاحظات</label>
+                <input type="text" id="moveNote" />
+              </div>
+              <div class="field" style="align-self:flex-end;">
+                <button type="submit" id="moveBtn" class="action-btn btn-sell">حفظ الحركة</button>
+              </div>
+            </div>
+            <div class="msg" id="moveMsg"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 id="t_stockTableTitle">أرصدة المواد ومواقعها في المستودعات</h2>
+            <input type="text" id="searchMat" style="max-width:260px;" oninput="renderStockTable()" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th id="th_mat">المادة</th>
+                  <th id="th_spec">القياس / المواصفة</th>
+                  <th id="th_unit">الوحدة</th>
+                  <th id="th_total">الإجمالي</th>
+                  <th id="th_whDist">توافرها في المستودعات</th>
+                  <th class="role-mg-acc" id="th_cost">التكلفة</th>
+                  <th class="role-mg-acc" id="th_sell">سعر البيع</th>
+                  <th id="th_status">الحالة</th>
+                </tr>
+              </thead>
+              <tbody id="stockBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- تبويب إضافة مادة -->
+      <section id="tab-materials" class="hidden role-mg-acc">
+        <div class="card">
+          <h2 id="t_addMatTitle">إضافة مادة جديدة (مثل المواسير بقياسات محددة أو مواد بالوزن كغ)</h2>
+          <form id="matForm">
+            <div class="row">
+              <div class="field">
+                <label id="t_mName">اسم المادة</label>
+                <input type="text" id="matName" required />
+              </div>
+              <div class="field">
+                <label id="t_mSpec">القياس / المواصفة</label>
+                <input type="text" id="matSpec" placeholder="مثال: قطر 63mm / سماكة 3mm" />
+              </div>
+              <div class="field">
+                <label id="t_mUnit">الوحدة</label>
+                <select id="matUnit">
+                  <option value="كغ">كغ (kg)</option>
+                  <option value="متر">متر (m)</option>
+                  <option value="قطعة">قطعة (pcs)</option>
+                  <option value="لفة">لفة (roll)</option>
+                  <option value="كيس">كيس (bag)</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label id="t_mCost">سعر التكلفة</label>
+                <input type="number" id="matCost" step="0.01" min="0" value="0" required />
+              </div>
+              <div class="field">
+                <label id="t_mSell">سعر البيع</label>
+                <input type="number" id="matSell" step="0.01" min="0" value="0" required />
+              </div>
+              <div class="field">
+                <label id="t_mMin">حد التنبيه</label>
+                <input type="number" id="matMin" step="0.01" min="0" value="5" />
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label id="t_mWh">المستودع الافتتاحي</label>
+                <select id="matWh"></select>
+              </div>
+              <div class="field">
+                <label id="t_mInit">كمية افتتاحية</label>
+                <input type="number" id="matInitQty" step="0.01" min="0" value="0" />
+              </div>
+              <div class="field" style="align-self:flex-end;">
+                <button type="submit" class="action-btn" id="t_mBtn">حفظ المادة</button>
+              </div>
+            </div>
+            <div class="msg" id="matMsg"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- تبويب سجل الحركات -->
+      <section id="tab-logs" class="hidden">
+        <div class="card">
+          <h2 id="t_logsTitle">سجل الحركات (بيع / صرف لمشروع / شراء / نقل)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>التاريخ</th>
+                  <th>النوع</th>
+                  <th>المادة والقياس</th>
+                  <th>الكمية</th>
+                  <th>المشروع / الملاحظة</th>
+                  <th>المستودع</th>
+                  <th class="role-mg-acc">الإجمالي</th>
+                  <th class="role-mg-acc">الربح</th>
+                </tr>
+              </thead>
+              <tbody id="logsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- تبويب خيارات المدير الخاصة -->
+      <section id="tab-manager" class="hidden role-mg-only">
+        <div class="grid-2">
+          <!-- المستودعات الموجودة -->
+          <div class="card">
+            <h2 id="t_mgrWhTitle">🏢 المستودعات الموجودة وإدارتها</h2>
+            <form id="whForm">
+              <div class="row">
+                <div class="field">
+                  <label>اسم المستودع</label>
+                  <input type="text" id="whName" required />
+                </div>
+                <div class="field">
+                  <label>الموقع</label>
+                  <input type="text" id="whLoc" />
+                </div>
+              </div>
+              <button type="submit" class="action-btn">إضافة مستودع</button>
+              <div class="msg" id="whMsg"></div>
+            </form>
+            <div class="table-wrap" style="margin-top:12px;">
+              <table>
+                <thead><tr><th>المستودع</th><th>الموقع</th><th>الحالة</th></tr></thead>
+                <tbody id="whTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- الآليات الموجودة -->
+          <div class="card">
+            <h2 id="t_mgrEqTitle">🚜 الآليات والمعدات الموجودة</h2>
+            <form id="eqForm">
+              <div class="row">
+                <div class="field">
+                  <label>اسم الآلية</label>
+                  <input type="text" id="eqName" placeholder="مثال: حفارة / قلاب / رافعة" required />
+                </div>
+                <div class="field">
+                  <label>الرقم / الكود</label>
+                  <input type="text" id="eqCode" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label>الحالة</label>
+                  <select id="eqStatus">
+                    <option value="working">بالعمل</option>
+                    <option value="maintenance">صيانة</option>
+                    <option value="idle">متوقفة</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>الموقع أو المشروع الحالي</label>
+                  <input type="text" id="eqSite" />
+                </div>
+              </div>
+              <button type="submit" class="action-btn">إضافة آلية</button>
+              <div class="msg" id="eqMsg"></div>
+            </form>
+            <div class="table-wrap" style="margin-top:12px;">
+              <table>
+                <thead><tr><th>الآلية</th><th>الكود</th><th>الحالة</th><th>الموقع</th></tr></thead>
+                <tbody id="eqTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- الكاتب / الكوادر / المكاتب -->
+          <div class="card">
+            <h2 id="t_mgrStaffTitle">🗂️ الكاتب / الكوادر / المكاتب</h2>
+            <form id="staffForm">
+              <div class="row">
+                <div class="field">
+                  <label>الاسم / المسمى</label>
+                  <input type="text" id="stName" required />
+                </div>
+                <div class="field">
+                  <label>النوع</label>
+                  <select id="stCat">
+                    <option value="كاتب / مكاتب">كاتب / مكاتب</option>
+                    <option value="كوادر">كوادر</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label>الوصف أو الدور</label>
+                  <input type="text" id="stDesc" />
+                </div>
+                <div class="field">
+                  <label>رقم التواصل</label>
+                  <input type="text" id="stPhone" />
+                </div>
+              </div>
+              <button type="submit" class="action-btn">إضافة سجل</button>
+              <div class="msg" id="stMsg"></div>
+            </form>
+            <div class="table-wrap" style="margin-top:12px;">
+              <table>
+                <thead><tr><th>الاسم</th><th>النوع</th><th>الوصف</th><th>التواصل</th></tr></thead>
+                <tbody id="staffTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- إدارة الحسابات المسموح لها بالدخول + إشعارات واتساب -->
+          <div class="card">
+            <h2>🔐 إدارة الحسابات المسموحة وإشعارات واتساب</h2>
+            <form id="userForm">
+              <div class="row">
+                <div class="field">
+                  <label>اسم المستخدم</label>
+                  <input type="text" id="newUsername" required />
+                </div>
+                <div class="field">
+                  <label>الاسم الكامل</label>
+                  <input type="text" id="newFullName" required />
+                </div>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label>كلمة المرور</label>
+                  <input type="password" id="newPass" required />
+                </div>
+                <div class="field">
+                  <label>الصلاحية</label>
+                  <select id="newRole">
+                    <option value="worker">عامل (worker)</option>
+                    <option value="accountant">محاسب (accountant)</option>
+                    <option value="manager">مدير (manager)</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="action-btn">إنشاء حساب مسموح</button>
+              <div class="msg" id="userMsg"></div>
+            </form>
+
+            <div class="table-wrap" style="margin-top:10px;">
+              <table>
+                <thead><tr><th>المستخدم</th><th>الدور</th><th>الحالة</th><th>إجراء</th></tr></thead>
+                <tbody id="usersTableBody"></tbody>
+              </table>
+            </div>
+
+            <hr style="margin:16px 0; border:none; border-top:1px solid var(--border);" />
+            <form id="waForm">
+              <div class="row">
+                <div class="field">
+                  <label>إشعارات واتساب عند الإضافة / الإخراج</label>
+                  <select id="waEnabled">
+                    <option value="0">متوقف (0)</option>
+                    <option value="1">مفعل (1)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>رقم المستلم (واتساب)</label>
+                  <input type="text" id="waTarget" placeholder="+905..." />
+                </div>
+              </div>
+              <button type="submit" class="action-btn">حفظ إعدادات واتساب</button>
+              <div class="msg" id="waMsg"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const I18N = {
+      ar: {
+        dir: "rtl",
+        loginTitle: "تسجيل الدخول للنظام",
+        loginSub: "الدخول متاح فقط للحسابات المصرح لها من الإدارة",
+        userLbl: "اسم المستخدم",
+        passLbl: "كلمة المرور",
+        loginBtn: "دخول",
+        appTitle: "نظام إدارة مواد التعهدات والمستودعات",
+        logoutBtn: "خروج",
+        tabOps: "العمليات والمخزون",
+        tabMat: "إضافة مادة",
+        tabLogs: "سجل الحركات",
+        tabMgr: "خيارات المدير (الآليات والمستودعات والكاتب)",
+        kpiStock: "قيمة المخزون",
+        kpiSales: "مبيعات اليوم",
+        kpiProfit: "أرباح اليوم",
+        kpiProj: "صرف مشاريع اليوم",
+        kpiWh: "المستودعات",
+        kpiEq: "الآليات",
+        kpiLow: "نقص المخزون",
+        moveCardTitle: "تسجيل حركة مادة (بيع / صرف لمشروع / شراء / نقل)",
+        moveTypeLbl: "نوع الحركة",
+        opt_sell: "بيع (انباعت)",
+        opt_proj: "صرف لمشروع (انشغلت بمشروع)",
+        opt_buy: "شراء وتوريد لمستودع",
+        opt_trans: "نقل بين مستودعين",
+        matLbl: "المادة والقياس والوحدة",
+        projNameLbl: "اسم المشروع / التعهد",
+        priceLbl: "سعر الوحدة",
+        noteLbl: "ملاحظات",
+        stockTableTitle: "أرصدة المواد ومواقعها في المستودعات",
+        addMatTitle: "إضافة مادة جديدة (قياس، وحدة، مستودع)",
+        logsTitle: "سجل الحركات (مباع / لمشروع / شراء / نقل)"
+      },
+      tr: {
+        dir: "ltr",
+        loginTitle: "Sisteme Giriş",
+        loginSub: "Yalnızca yetkili hesaplar giriş yapabilir",
+        userLbl: "Kullanıcı Adı",
+        passLbl: "Şifre",
+        loginBtn: "Giriş Yap",
+        appTitle: "Taahhüt Malzeme ve Depo Yönetim Sistemi",
+        logoutBtn: "Çıkış",
+        tabOps: "İşlemler ve Stok",
+        tabMat: "Malzeme Ekle",
+        tabLogs: "Hareket Geçmişi",
+        tabMgr: "Müdür Seçenekleri (Makine, Depo, Kayıt)",
+        kpiStock: "Stok Değeri",
+        kpiSales: "Bugünkü Satış",
+        kpiProfit: "Bugünkü Kâr",
+        kpiProj: "Bugünkü Proje Çıkışı",
+        kpiWh: "Depolar",
+        kpiEq: "Makineler",
+        kpiLow: "Kritik Stok",
+        moveCardTitle: "Malzeme Hareketi (Satış / Proje / Alım / Transfer)",
+        moveTypeLbl: "Hareket Tipi",
+        opt_sell: "Satış (Satıldı)",
+        opt_proj: "Projeye Çıkış (Projede Kullanıldı)",
+        opt_buy: "Depoya Alım",
+        opt_trans: "Depolar Arası Transfer",
+        matLbl: "Malzeme, Ölçü ve Birim",
+        projNameLbl: "Proje / Taahhüt Adı",
+        priceLbl: "Birim Fiyat",
+        noteLbl: "Notlar",
+        stockTableTitle: "Malzeme Bakiyeleri ve Depo Dağılımı",
+        addMatTitle: "Yeni Malzeme Ekle (Ölçü, Birim, Depo)",
+        logsTitle: "Hareket Geçmişi (Satış / Proje / Alım / Transfer)"
+      },
+      en: {
+        dir: "ltr",
+        loginTitle: "System Sign In",
+        loginSub: "Access restricted to authorized accounts",
+        userLbl: "Username",
+        passLbl: "Password",
+        loginBtn: "Sign In",
+        appTitle: "Contractor Materials & Warehouse System",
+        logoutBtn: "Logout",
+        tabOps: "Operations & Stock",
+        tabMat: "Add Material",
+        tabLogs: "Movement Logs",
+        tabMgr: "Manager Options (Equipment, Warehouses, Records)",
+        kpiStock: "Stock Value",
+        kpiSales: "Today Sales",
+        kpiProfit: "Today Profit",
+        kpiProj: "Today Project Use",
+        kpiWh: "Warehouses",
+        kpiEq: "Equipment",
+        kpiLow: "Low Stock",
+        moveCardTitle: "Record Material Movement (Sale / Project Use / Buy / Transfer)",
+        moveTypeLbl: "Movement Type",
+        opt_sell: "Sale (Sold)",
+        opt_proj: "Project Use (Used in Project)",
+        opt_buy: "Purchase to Warehouse",
+        opt_trans: "Transfer Between Warehouses",
+        matLbl: "Material, Spec & Unit",
+        projNameLbl: "Project / Contract Name",
+        priceLbl: "Unit Price",
+        noteLbl: "Notes",
+        stockTableTitle: "Material Balances & Warehouse Locations",
+        addMatTitle: "Add New Material (Spec, Unit, Warehouse)",
+        logsTitle: "Movement Logs (Sale / Project / Buy / Transfer)"
+      }
+    };
+
+    let currentLang = "ar";
+    let currentUser = null;
+    let stockData = [];
+    let warehousesData = [];
+
+    function setLang(lang) {
+      currentLang = lang;
+      const d = I18N[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = d.dir;
+
+      document.querySelectorAll(".lang-btn").forEach(b => {
+        b.classList.toggle("active", b.textContent.trim().toLowerCase() === lang || b.dataset.lang === lang);
+      });
+
+      const mapIds = {
+        t_loginTitle: d.loginTitle, t_loginSub: d.loginSub, t_userLbl: d.userLbl,
+        t_passLbl: d.passLbl, t_loginBtn: d.loginBtn, t_appTitle: d.appTitle,
+        t_logoutBtn: d.logoutBtn, t_tabOps: d.tabOps, t_tabMat: d.tabMat,
+        t_tabLogs: d.tabLogs, t_tabMgr: d.tabMgr, t_kpiStock: d.kpiStock,
+        t_kpiSales: d.kpiSales, t_kpiProfit: d.kpiProfit, t_kpiProj: d.kpiProj,
+        t_kpiWh: d.kpiWh, t_kpiEq: d.kpiEq, t_kpiLow: d.kpiLow,
+        t_moveCardTitle: d.moveCardTitle, t_moveTypeLbl: d.moveTypeLbl,
+        opt_sell: d.opt_sell, opt_proj: d.opt_proj, opt_buy: d.opt_buy, opt_trans: d.opt_trans,
+        t_matLbl: d.matLbl, t_projNameLbl: d.projNameLbl, t_priceLbl: d.priceLbl,
+        t_noteLbl: d.noteLbl, t_stockTableTitle: d.stockTableTitle,
+        t_addMatTitle: d.addMatTitle, t_logsTitle: d.logsTitle
+      };
+      Object.entries(mapIds).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      });
+      if (currentUser) renderUserBadge();
+      updateMoveFields();
+    }
+
+    function renderUserBadge() {
+      const roleLabels = {
+        manager: { ar: "مدير", tr: "Müdür", en: "Manager" },
+        accountant: { ar: "محاسب", tr: "Muhasebeci", en: "Accountant" },
+        worker: { ar: "عامل", tr: "Personel", en: "Worker" }
+      };
+      const rl = roleLabels[currentUser.role]?.[currentLang] || currentUser.role;
+      document.getElementById("userBadge").textContent = `${currentUser.full_name} (${rl})`;
+    }
+
+    function applyRolePermissions() {
+      const r = currentUser.role;
+      document.querySelectorAll(".role-mg-only").forEach(el => {
+        el.classList.toggle("hidden", r !== "manager");
+      });
+      document.querySelectorAll(".role-mg-acc").forEach(el => {
+        el.classList.toggle("hidden", r === "worker");
+      });
+    }
+
+    function switchTab(name, btn) {
+      ["ops", "materials", "logs", "manager"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== name);
+      });
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    function updateMoveFields() {
+      const type = document.getElementById("moveType")?.value || "sell";
+      const matId = Number(document.getElementById("moveMat")?.value || 0);
+      const mat = stockData.find(m => m.id === matId);
+
+      const fromBox = document.getElementById("fromWhBox");
+      const toBox = document.getElementById("toWhBox");
+      const projBox = document.getElementById("projectBox");
+      const priceBox = document.getElementById("priceBox");
+      const btn = document.getElementById("moveBtn");
+      const qtyLbl = document.getElementById("qtyLabel");
+
+      if (qtyLbl) qtyLbl.textContent = mat ? `(${mat.unit})` : "";
+      if (!btn) return;
+
+      fromBox.classList.toggle("hidden", type === "buy");
+      toBox.classList.toggle("hidden", type !== "buy" && type !== "transfer");
+      projBox.classList.toggle("hidden", type !== "project_use");
+      priceBox.classList.toggle("hidden", type !== "sell" && type !== "buy");
+
+      if (type === "sell") {
+        btn.className = "action-btn btn-sell";
+        if (mat) document.getElementById("movePrice").value = mat.sell_price;
+      } else if (type === "project_use") {
+        btn.className = "action-btn btn-project";
+      } else if (type === "buy") {
+        btn.className = "action-btn btn-buy";
+        if (mat) document.getElementById("movePrice").value = mat.cost_price;
+      } else {
+        btn.className = "action-btn btn-transfer";
+      }
+    }
+
+    function renderStockTable() {
+      const q = (document.getElementById("searchMat")?.value || "").trim().toLowerCase();
+      const filtered = stockData.filter(m =>
+        m.name.toLowerCase().includes(q) || (m.spec || "").toLowerCase().includes(q)
+      );
+      const isWorker = currentUser?.role === "worker";
+
+      document.getElementById("stockBody").innerHTML = filtered.map(m => {
+        const whChips = m.by_warehouse.map(w =>
+          `<span class="wh-chip">${w.warehouse_name}: <strong>${w.quantity}</strong> ${m.unit}</span>`
+        ).join("");
+        const badge = m.is_low
+          ? `<span class="badge b-low">!</span>`
+          : `<span class="badge b-sell">OK</span>`;
+
+        return `
+          <tr>
+            <td><strong>${m.name}</strong></td>
+            <td>${m.spec || "-"}</td>
+            <td>${m.unit}</td>
+            <td><strong>${m.total_qty}</strong> ${m.unit}</td>
+            <td><div class="wh-chips">${whChips}</div></td>
+            <td class="${isWorker ? "hidden" : ""}">${m.cost_price}</td>
+            <td class="${isWorker ? "hidden" : ""}">${m.sell_price}</td>
+            <td>${badge}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function loadDashboard() {
+      const [whRes, stRes, mvRes, sumRes, eqRes, sfRes, waRes] = await Promise.all([
+        fetch("/api/warehouses"),
+        fetch("/api/stock"),
+        fetch("/api/movements"),
+        fetch("/api/summary"),
+        fetch("/api/equipment"),
+        fetch("/api/staff-office"),
+        fetch("/api/whatsapp-config")
+      ]);
+
+      warehousesData = await whRes.json();
+      stockData = await stRes.json();
+      const movements = await mvRes.json();
+      const sum = await sumRes.json();
+      const eqList = await eqRes.json();
+      const sfList = await sfRes.json();
+      const wa = await waRes.json();
+
+      document.getElementById("kpiStockVal").textContent = sum.stock_value;
+      document.getElementById("kpiSales").textContent = sum.sales_today;
+      document.getElementById("kpiProfit").textContent = sum.profit_today;
+      document.getElementById("kpiProj").textContent = sum.project_use_today;
+      document.getElementById("kpiWhCount").textContent = sum.warehouses_count;
+      document.getElementById("kpiEqCount").textContent = sum.equipment_count;
+      document.getElementById("kpiLow").textContent = sum.low_stock_count;
+
+      const whOpts = warehousesData.map(w => `<option value="${w.id}">${w.name}</option>`).join("");
+      ["fromWh", "toWh", "matWh"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          const prev = el.value;
+          el.innerHTML = whOpts;
+          if (prev && warehousesData.some(w => String(w.id) === prev)) el.value = prev;
+        }
+      });
+
+      const matSel = document.getElementById("moveMat");
+      const prevMat = matSel.value;
+      matSel.innerHTML = stockData.map(m =>
+        `<option value="${m.id}">${m.name}${m.spec ? ` [${m.spec}]` : ""} (${m.unit})</option>`
+      ).join("");
+      if (prevMat && stockData.some(m => String(m.id) === prevMat)) matSel.value = prevMat;
+
+      updateMoveFields();
+      renderStockTable();
+
+      const isWorker = currentUser.role === "worker";
+      const typeBadges = {
+        sell: { cls: "b-sell", txt: "بيع / Sold" },
+        project_use: { cls: "b-project", txt: "مشروع / Project" },
+        buy: { cls: "b-buy", txt: "شراء / Buy" },
+        transfer: { cls: "b-transfer", txt: "نقل / Transfer" }
+      };
+
+      document.getElementById("logsBody").innerHTML = movements.map(mv => {
+        const tb = typeBadges[mv.move_type] || { cls: "b-sell", txt: mv.move_type };
+        const locTxt = [mv.from_warehouse_name, mv.to_warehouse_name].filter(Boolean).join(" → ");
+        const projNote = [mv.project_name ? `[${mv.project_name}]` : "", mv.note].filter(Boolean).join(" - ");
+        return `
+          <tr>
+            <td>${mv.created_at}</td>
+            <td><span class="badge ${tb.cls}">${tb.txt}</span></td>
+            <td>${mv.material_name}${mv.material_spec ? ` (${mv.material_spec})` : ""}</td>
+            <td><strong>${mv.quantity}</strong> ${mv.material_unit}</td>
+            <td>${projNote || "-"}</td>
+            <td>${locTxt || "-"}</td>
+            <td class="${isWorker ? "hidden" : ""}">${mv.total_amount}</td>
+            <td class="${isWorker ? "hidden" : ""}">${mv.move_type === "sell" ? mv.profit : "-"}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("whTableBody").innerHTML = warehousesData.map(w =>
+        `<tr><td><strong>${w.name}</strong></td><td>${w.location || "-"}</td><td>${w.status}</td></tr>`
+      ).join("");
+
+      document.getElementById("eqTableBody").innerHTML = eqList.map(eq =>
+        `<tr><td><strong>${eq.name}</strong></td><td>${eq.code_or_plate || "-"}</td><td>${eq.status}</td><td>${eq.assigned_site || "-"}</td></tr>`
+      ).join("");
+
+      document.getElementById("staffTableBody").innerHTML = sfList.map(s =>
+        `<tr><td><strong>${s.name}</strong></td><td>${s.category}</td><td>${s.role_or_desc || "-"}</td><td>${s.phone || "-"}</td></tr>`
+      ).join("");
+
+      document.getElementById("waEnabled").value = wa.enabled ? "1" : "0";
+      document.getElementById("waTarget").value = wa.target || "";
+
+      if (currentUser.role === "manager") {
+        const uRes = await fetch(`/api/users?user_id=${currentUser.id}`);
+        if (uRes.ok) {
+          const users = await uRes.json();
+          document.getElementById("usersTableBody").innerHTML = users.map(u => `
+            <tr>
+              <td>${u.username} (${u.full_name})</td>
+              <td>${u.role}</td>
+              <td>${u.is_active ? "Active" : "Disabled"}</td>
+              <td>
+                <button class="mini-btn" onclick="toggleUser(${u.id}, ${u.is_active ? 0 : 1})">
+                  ${u.is_active ? "Disable" : "Enable"}
+                </button>
+              </td>
+            </tr>
+          `).join("");
+        }
+      }
+    }
+
+    async function toggleUser(targetId, nextActive) {
+      await fetch(`/api/users/${targetId}/status?user_id=${currentUser.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ is_active: nextActive })
+      });
+      await loadDashboard();
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("loginMsg");
+      msg.textContent = "";
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: document.getElementById("loginUser").value,
+          password: document.getElementById("loginPass").value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        msg.textContent = data.detail || "Login error";
+        msg.className = "msg err";
+        return;
+      }
+      currentUser = data;
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("appScreen").classList.remove("hidden");
+      renderUserBadge();
+      applyRolePermissions();
+      switchTab("ops", document.querySelector(".tab-btn"));
+      await loadDashboard();
+    });
+
+    function logout() {
+      currentUser = null;
+      document.getElementById("appScreen").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+      document.getElementById("loginPass").value = "";
+    }
+
+    document.getElementById("moveForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("moveMsg");
+      const res = await fetch(`/api/movements?user_id=${currentUser.id}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          material_id: Number(document.getElementById("moveMat").value),
+          move_type: document.getElementById("moveType").value,
+          from_warehouse_id: Number(document.getElementById("fromWh").value) || null,
+          to_warehouse_id: Number(document.getElementById("toWh").value) || null,
+          project_name: document.getElementById("moveProject").value,
+          quantity: Number(document.getElementById("moveQty").value),
+          unit_price: Number(document.getElementById("movePrice").value || 0),
+          note: document.getElementById("moveNote").value,
+          actor_name: currentUser.full_name
+        })
+      });
+      const data = await res.json();
+      msg.textContent = data.detail || data.message;
+      msg.className = res.ok ? "msg ok" : "msg err";
+      if (res.ok) {
+        document.getElementById("moveProject").value = "";
+        document.getElementById("moveNote").value = "";
+        await loadDashboard();
+      }
+    });
+
+    document.getElementById("matForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("matMsg");
+      const res = await fetch(`/api/materials?user_id=${currentUser.id}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: document.getElementById("matName").value,
+          spec: document.getElementById("matSpec").value,
+          unit: document.getElementById("matUnit").value,
+          cost_price: Number(document.getElementById("matCost").value || 0),
+          sell_price: Number(document.getElementById("matSell").value || 0),
+          min_alert: Number(document.getElementById("matMin").value || 0),
+          initial_warehouse_id: Number(document.getElementById("matWh").value) || null,
+          initial_qty: Number(document.getElementById("matInitQty").value || 0)
+        })
+      });
+      const data = await res.json();
+      msg.textContent = data.detail || data.message;
+      msg.className = res.ok ? "msg ok" : "msg err";
+      if (res.ok) { e.target.reset(); await loadDashboard(); }
+    });
+
+    document.getElementById("whForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("whMsg");
+      const res = await fetch(`/api/warehouses?user_id=${currentUser.id}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: document.getElementById("whName").value,
+          location: document.getElementById("whLoc").value
+        })
+      });
+      const data = await res.json();
+      msg.textContent = data.detail || data.message;
+      msg.className = res.ok ? "msg ok" : "msg err";
+      if (res.ok) { e.target.reset(); await loadDashboard(); }
+    });
+
+    document.getElementById("eqForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("eqMsg");
+      const res = await fetch(`/api/equipment?user_id=${currentUser.id}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: document.getElementById("eqName").value,
+          code_or_plate: document.getElementById("eqCode").value,
+          status: document.getElementById("eqStatus").value,
+          assigned_site: document.getElementById("eqSite").value
+        })
+      });
+      const data = await res.json();
+      msg.textContent = data.detail || data.message;
+      msg.className = res.ok ? "msg ok" : "msg err";
+      if (res.ok) { e.target.reset(); await loadDashboard(); }
+    });
+
+    document.getElementById("staffForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("stMsg");
+      const res = await fetch(`/api/staff-office?user_id=${currentUser.id}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: document.getElementById("stName").value,
+          category: document.getElementById("stCat").value,
+          role_or_desc: document.getElementById("stDesc").value,
+          phone: document.getElementById("stPhone").value
+        })
+      });
+      const data = await res.json();
+      msg.textContent = data.detail || data.message;
+      msg.className = res.ok ? "msg ok" : "msg err";
+      if (res.ok) { e.target.reset(); await loadDashboard(); }
+    });
+
+    document.getElementById("userForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("userMsg");
+      const res = await fetch(`/api/users?user_id=${currentUser.id}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: document.getElementById("newUsername").value,
+          full_name: document.getElementById("newFullName").value,
+          password: document.getElementById("newPass").value,
+          role: document.getElementById("newRole").value
+        })
+      });
+      const data = await res.json();
+      msg.textContent = data.detail || data.message;
+      msg.className = res.ok ? "msg ok" : "msg err";
+      if (res.ok) { e.target.reset(); await loadDashboard(); }
+    });
+
+    document.getElementById("waForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("waMsg");
+      const res = await fetch(`/api/whatsapp-config?user_id=${currentUser.id}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          enabled: document.getElementById("waEnabled").value === "1",
+          target: document.getElementById("waTarget").value
+        })
+      });
+      const data = await res.json();
+      msg.textContent = data.detail || data.message;
+      msg.className = res.ok ? "msg ok" : "msg err";
+    });
+  </script>
+</body>
+</html>
