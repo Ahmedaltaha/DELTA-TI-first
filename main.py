@@ -6,7 +6,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
-
+import fastapi.telemetry._asgi as _asgi_tel
+_asgi_tel._logs.get_logger = lambda *args, **kwargs: None
 app = FastAPI(title="نظام إدارة مواد التعهدات والمستودعات")
 
 app.add_middleware(
